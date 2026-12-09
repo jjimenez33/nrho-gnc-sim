@@ -5,7 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nrho-gnc-sim"
 version = "0.1.0"
-dependencies = ["numpy", "scipy", "matplotlib"]
+dependencies = [
+    "numpy", 
+    "scipy", 
+    "matplotlib", 
+    "spiceypy"
+    ]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -8,3 +8,7 @@ MU_MOON = 4902.8001    # Moon Standard Gravitational Parameter [km^3/s^2]
 MASS_MOON = 7.348e22   # Moon Mass [kg]
 RADIUS_MOON = 1738.100 # Moon Equatorial Radius [km]
 
+# Characteristic scales
+L_STAR = 384400.0        # km (Earth-Moon distance)
+T_STAR = 375190.0        # s (1/n)
+V_STAR = L_STAR / T_STAR # km/s

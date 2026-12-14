@@ -20,34 +20,34 @@ for i in range(len(t_ND)):
 # Dimensionalize inertial trajectory
 state_inertial_DU = dimensionalize_state(state_inertial_ND, c.L_STAR, c.T_STAR) 
 
-# Plot Trajectory in Rotating Frame
+# Plot Trajectory in Barycenter-Centered (Synodic) Rotating Frame
 figure, axes = plt.subplots(1, 2)
 
 axes[0].plot(state_rotating_ND[0], state_rotating_ND[1])
-axes[0].set_title("NRHO, x-y view (Dimensionless)")
+axes[0].set_title("NRHO Barycenter-Centered Synodic Frame, x-y view (Dimensionless)")
 axes[0].set_xlabel("X (N.D)")
 axes[0].set_ylabel("Y (N.D)")
 axes[0].grid(True)
 
 axes[1].plot(state_rotating_DU[0], state_rotating_DU[1])
-axes[1].set_title("NRHO, x-y view (Dimensional)")
+axes[1].set_title("NRHO Barycenter-Centered Synodic Frame, x-y view (Dimensional)")
 axes[1].set_xlabel("X (km)")
 axes[1].set_ylabel("Y (km)")
 axes[1].grid(True)
 
 plt.tight_layout()
 
-# Plot Trajectory in Inertial Frame
+# Plot Trajectory in Barycenter-Centered Inertial Frame
 figure, axes = plt.subplots(1, 2)
 
 axes[0].plot(state_inertial_ND[0], state_inertial_ND[1])
-axes[0].set_title("NRHO Inertial Frame, x-y view (Dimensionless)")
+axes[0].set_title("NRHO Barycenter-Centered Inertial Frame, x-y view (Dimensionless)")
 axes[0].set_xlabel("X (N.D)")
 axes[0].set_ylabel("Y (N.D)")
 axes[0].grid(True)
 
 axes[1].plot(state_inertial_DU[0], state_inertial_DU[1])
-axes[1].set_title("NRHO Inertial Frame, x-y view (Dimensional)")
+axes[1].set_title("NRHO Barycenter-Centered Inertial Frame, x-y view (Dimensional)")
 axes[1].set_xlabel("X (km)")
 axes[1].set_ylabel("Y (km)")
 axes[1].grid(True)

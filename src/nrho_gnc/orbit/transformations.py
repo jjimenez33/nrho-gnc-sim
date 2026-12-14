@@ -1,12 +1,15 @@
 import numpy as np
+from nrho_gnc import constants as c
 
-def rotating2inertial(state_rotating_ND, t_ND):
+mu = c.MU_EARTHMOON
+
+def cr3bp2mci(state_rotating_ND, t_ND):
     """
-    Rotates the state of the third fboyd from the rotating frame to the inertial frame with the
-    same origin as in the rotating frame. 
+    Rotates the state of the third body from the CR3BP rotating frame 
+    to the moon-centered inertial frame (MCI). 
     """
 
-    omega_rn = 1;
+    omega_rn = 1.0
     alpha    = omega_rn * t_ND
     c = np.cos(alpha)
     s = np.sin(alpha)
@@ -28,6 +31,8 @@ def rotating2inertial(state_rotating_ND, t_ND):
         [Cdot_RN, C_RN]
     ])
 
-    state_inertial_ND = R_RN @ state_rotating_ND
+    # Shift origin from barycenter to Moon (position only)
+    state_moon = np.array(state_rotating_ND, dtype=float)
+    state_moon[0] -= (1.0 - mu)
 
-    return state_inertial_ND
+    return R_RN @ state_moon

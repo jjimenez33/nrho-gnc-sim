@@ -12,3 +12,4 @@ RADIUS_MOON = 1738.100 # Moon Equatorial Radius [km]
 L_STAR = 384400.0        # km (Earth-Moon distance)
 T_STAR = 375190.0        # s (1/n)
 V_STAR = L_STAR / T_STAR # km/s
+MU_EARTHMOON = 0.0121505856

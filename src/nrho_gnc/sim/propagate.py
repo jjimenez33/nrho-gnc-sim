@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.integrate import solve_ivp
-from nrho_gnc.dynamics.cr3bp import cr3bp
+from nrho_gnc.dynamics.cr3bp import cr3bp, cr3bp_stm
 from nrho_gnc.dynamics.attitude import attitude_state
 from nrho_gnc.orbit.nrho import initial_state, period
 
@@ -20,6 +20,24 @@ def propagate_orbit(n_periods, x0=None, rtol=1e-12, atol=1e-12, n_points=2000):
         t_eval=t_eval
     )
     return sol.t, sol.y
+
+def propagate_stm(n_periods, stm0=None, rtol=1e-12, atol=1e-12, n_points=2000):
+    """Propagate the System Transition Matrix (STM)"""
+    if stm0 is None:
+        stm0 = np.eye(6)
+    t_final = n_periods * period()
+    t_eval = np.linspace(0.0, t_final, n_points)
+    sol = solve_ivp(
+        cr3bp_stm,
+        (0.0, t_final),
+        stm0,
+        method="DOP853",
+        rtol = rtol,
+        atol=atol,
+        t_eval=t_eval
+    )
+    return sol.t, sol.y
+
 
 def propagate_attitude(t_final_s, x0, J, torque_func=None, rtol=1e-10, atol=1e-12, n_points=2000, max_step=10.0):
     """

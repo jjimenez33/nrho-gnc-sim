@@ -9,7 +9,7 @@ def attitude_state(t, state, J, J_inv, torque_func=None):
 
     Parameters:
     t           : float - current time [s]
-    state       : array - [wx, wy, wz, q0, q1, q2, q3]  (body rates [rad/s], scalar-last quaternion)
+    state       : array - [wx, wy, wz, q0, q1, q2, q3]  (body rates [rad/s], scalar-first quaternion)
     J           : (3,3) inertia matrix [kg m^2], body frame
     J_inv       : (3,3) inverse of J (precomputed)
     torque_func : callable(t, state) -> (3,) external/control torque [N m], body frame
@@ -27,7 +27,7 @@ def attitude_state(t, state, J, J_inv, torque_func=None):
     w_dot = J_inv @ (tau - np.cross(w, J @ w))
 
     # Quaternion kinematics
-    q0_dot  = 0.5 * (np.dot(-w, q_v))
-    q_v_dot = 0.5 * (q0*w + np.cross(w, q_v))
+    q0_dot  = 0.5 * (np.dot(-q_v, w))
+    q_v_dot = 0.5 * (q0*w + np.cross(q_v, w))
 
     return np.concatenate((w_dot, [q0_dot], q_v_dot))

@@ -7,33 +7,57 @@ from nrho_gnc.config_loader import load_spacecraft
 from nrho_gnc.orbit.nrho import period
 from nrho_gnc.orbit.scaling import dimensionalize_state
 from nrho_gnc.orbit.transformations import cr3bp2mci
-from nrho_gnc.sim.propagate import propagate_orbit, propagate_attitude
+from nrho_gnc.sim.propagate import propagate_orbit, propagate_stm, propagate_attitude
 
-# Load Scenario
+# --- Configuration --- #
 with open("configs/scenarios/tumble_test.yaml") as f:
     scn = yaml.safe_load(f)
 
+with open("configs/simulation.yaml") as f:
+    sim = yaml.safe_load(f)["simulation"]
+
 sc = load_spacecraft("configs/baseline.yaml")
+
 n_periods = scn["n_periods"]
+dt_s = sim["dt_s"]
+
+dt_ND = dt_s / c.T_STAR
+
 
 # ----ORBIT---- #
-t_ND, state_rotating_ND = propagate_orbit(n_periods=n_periods)
+t_ND, state_rotating_ND = propagate_orbit(
+    n_periods=n_periods,
+    dt=dt_ND
+    )
 
+# Transform rotating-frame states into MCI
 state_inertial_ND = np.zeros_like(state_rotating_ND)
+
 for i in range(len(t_ND)):
     state_inertial_ND[:, i] = cr3bp2mci(state_rotating_ND[:, i], t_ND[i])
 state_inertial_DU = dimensionalize_state(state_inertial_ND, c.L_STAR, c.T_STAR)
 
+# --- STM --- #
+# t_stm, state_stm, stm_history = propagate_stm(
+    #n_periods=n_periods,
+    #dt=dt_ND,
+#)
 
 # ----ATTITUDE---- #
 t_final_s = n_periods * period() * c.T_STAR
+
 w0 = np.radians(scn["attitude_ic"]["rates_deg_s"])
 q0 = np.array(scn["attitude_ic"]["quaternion"], dtype=float)
+
 x0_att = np.concatenate((w0, q0))
 
 t_att, x_att = propagate_attitude(
-    t_final_s, x0_att, sc.inertia_kg_m2, n_points=5000, max_step=10.0
+    t_final_s=t_final_s, 
+    x0_att=x0_att, 
+    J=sc.inertia_kg_m2,
+    dt=dt_s,
 )
+
 w_deg_s = np.degrees(x_att[0:3])
 q = x_att[3:7]
 t_att_hr = t_att / 3600.0

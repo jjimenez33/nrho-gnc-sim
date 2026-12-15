@@ -25,11 +25,11 @@ def cr3bp(t, state):
     ay = -2*vx + y - (1-mu)/r1**3*y - mu/r2**3*y
     az = -(1-mu)/r1**3*z - mu/r2**3*z
 
-    dstate_dt = [vx, vy, vz, ax, ay, az]
+    dstate_dt = np.array([vx, vy, vz, ax, ay, az])
 
     return dstate_dt
 
-def cr3bp_stm(state):
+def cr3bp_A(state):
     """Calculate the 6x6 CR3BP system Jacobian"""
 
     x, y, z = state[0:3]
@@ -81,3 +81,29 @@ def cr3bp_stm(state):
     ], dtype=float)
 
     return A
+
+def cr3bp_stm(t, augmented_state):
+    """
+    Calculate the CR3BP state and STM derivatives.
+
+    augmented_state:
+        [x, y, z, vx, vy, vz, Phi.flatten()]
+    """
+
+    # Extract the CR3BP state
+    state = augmented_state[:6]
+
+    # Extract and reshape the STM
+    stm = augmented_state[6:].reshape(6, 6)
+
+    # Calculate state derivative
+    state_dot = cr3bp(t, state)
+
+    # Calculate system Jacobian
+    A = cr3bp_A(state)
+
+    # Calculate STM derivative
+    stm_dot = A @ stm
+
+    # Combine state and STM derivatives
+    return np.concatenate((state_dot, stm_dot.flatten()))

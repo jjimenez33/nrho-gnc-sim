@@ -10,7 +10,8 @@ dependencies = [
     "scipy", 
     "matplotlib", 
     "spiceypy",
-    "pytest"
+    "pytest",
+    "tqdm",
     ]
 
 [tool.setuptools.packages.find]

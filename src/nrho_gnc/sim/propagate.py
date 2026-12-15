@@ -81,7 +81,7 @@ def propagate_attitude(t_final_s, x0_att, J, dt, torque_func=None):
     """
     x0_att = np.asarray(x0_att, dtype=float)
     if x0_att.shape != (7,):
-        raise ValueError(f"Attitude state must have 7 elements, got {x0.shape}")
+        raise ValueError(f"Attitude state must have 7 elements, got {x0_att.shape}")
 
     J_inv  = np.linalg.inv(J)
 

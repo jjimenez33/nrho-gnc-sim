@@ -1,5 +1,6 @@
 import numpy as np
 
+from tqdm import tqdm
 from nrho_gnc.sim.integrators import rk4_step
 from nrho_gnc.dynamics.cr3bp import cr3bp, cr3bp_stm
 from nrho_gnc.dynamics.attitude import attitude_state
@@ -21,7 +22,7 @@ def propagate_orbit(n_periods, dt, x0=None):
     states = np.zeros((6, n_steps + 1))
     states[:, 0] = x0   
 
-    for k in range(n_steps):
+    for k in tqdm(range(n_steps), desc="Propagating orbit"):
         states[:, k + 1] = rk4_step(
             cr3bp,
             times[k],
@@ -58,7 +59,7 @@ def propagate_stm(n_periods, dt, x0=None, stm0=None):
     states[:, 0] = x0
     stms[:, :, 0] = stm0
 
-    for k in range(n_steps):
+    for k in tqdm(range(n_steps), desc="Propagating STM"):
         y = rk4_step(
             cr3bp_stm,
             times[k],
@@ -97,7 +98,7 @@ def propagate_attitude(t_final_s, x0_att, J, dt, torque_func=None):
 
     states[:, 0] = x0_att
     
-    for k in range(n_steps):
+    for k in tqdm(range(n_steps), desc="Propagating attitude"):
 
         x = rk4_step(
             attitude_state,

@@ -92,12 +92,14 @@ fig2, ax2 = plt.subplots(2, 1, figsize=(10, 9), sharex=True)
 for k, lbl in enumerate(["ωx", "ωy", "ωz"]):
     ax2[0].plot(t_att_hr, w_deg_s[k], label=lbl)
 ax2[0].set_ylabel("Body rate (deg/s)")
+ax2[0].set_xlabel("Time (hours)")
 ax2[0].legend()
 ax2[0].grid(True)
 
 for k, lbl in enumerate(["q0", "q1", "q2", "q3"]):
     ax2[1].plot(t_att_hr, q[k], label=lbl)
 ax2[1].set_ylabel("Quaternion")
+ax2[0].set_xlabel("Time (hours)")
 ax2[1].legend()
 ax2[1].grid(True)
 

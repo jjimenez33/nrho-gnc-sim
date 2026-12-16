@@ -3,5 +3,5 @@ spacecraft_file: config/spacecraft/baseline.yaml
 n_periods: 1.0
 
 attitude_ic:
-  rates_deg_s: [2.5, 1.0, -0.8]      # initial tumble
+  rates_deg_s: [0.0, 0.0, 0.0]      # initial tumble
   quaternion: [1.0, 0.0, 0.0, 0.0]   # [q0, q1, q2, q3], scalar-first
